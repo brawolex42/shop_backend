@@ -1,0 +1,235 @@
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-30 17:28+0200\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: .\src\accounts_extras\views.py:79 .\src\accounts_extras\views.py:105
+msgid "Аккаунт создан. Вам доступны и покупки, и продажи."
+msgstr ""
+
+#: .\src\accounts_extras\views.py:123
+msgid "Неизвестная роль."
+msgstr ""
+
+#: .\src\accounts_extras\views.py:126
+#, python-format
+msgid "Роль добавлена: %s"
+msgstr ""
+
+#: .\src\accounts_extras\views.py:137
+#: .\templates\accounts_extras\account_home.html:13
+#: .\templates\accounts_extras\seller_dashboard.html:3
+#: .\templates\accounts_extras\seller_dashboard.html:5
+#: .\templates\accounts_extras\seller_products_list.html:8
+msgid "Кабинет продавца"
+msgstr ""
+
+#: .\src\accounts_extras\views.py:146
+#: .\templates\accounts_extras\account_home.html:21
+msgid "Кабинет покупателя"
+msgstr ""
+
+#: .\src\accounts_extras\views.py:155 .\src\accounts_extras\views.py:164
+#: .\src\accounts_extras\views.py:193 .\src\accounts_extras\views.py:223
+msgid "Доступно только для продавцов."
+msgstr ""
+
+#: .\src\accounts_extras\views.py:176
+msgid "Товар добавлен."
+msgstr ""
+
+#: .\src\accounts_extras\views.py:183
+#, fuzzy
+#| msgid "Мои товары"
+msgid "Новый товар"
+msgstr "My products"
+
+#: .\src\accounts_extras\views.py:186
+msgid "Создать"
+msgstr ""
+
+#: .\src\accounts_extras\views.py:206
+msgid "Товар обновлён."
+msgstr ""
+
+#: .\src\accounts_extras\views.py:213
+#, fuzzy
+#| msgid "Редактировать"
+msgid "Редактирование товара"
+msgstr "Edit"
+
+#: .\src\accounts_extras\views.py:216
+msgid "Сохранить"
+msgstr ""
+
+#: .\src\accounts_extras\views.py:232
+msgid "Товар удалён."
+msgstr ""
+
+#: .\templates\accounts_extras\account_home.html:3
+#: .\templates\accounts_extras\account_home.html:5 .\templates\base.html:21
+msgid "Мой кабинет"
+msgstr "My account"
+
+#: .\templates\accounts_extras\account_home.html:9
+msgid "Здравствуйте,"
+msgstr ""
+
+#: .\templates\accounts_extras\account_home.html:14
+#: .\templates\accounts_extras\seller_dashboard.html:9
+#: .\templates\accounts_extras\seller_products_list.html:3
+#: .\templates\accounts_extras\seller_products_list.html:5
+msgid "Мои товары"
+msgstr "My products"
+
+#: .\templates\accounts_extras\account_home.html:15
+#: .\templates\accounts_extras\seller_dashboard.html:8
+#: .\templates\accounts_extras\seller_products_list.html:7
+msgid "Добавить товар"
+msgstr "Add product"
+
+#: .\templates\accounts_extras\account_home.html:17
+msgid "Стать продавцом"
+msgstr ""
+
+#: .\templates\accounts_extras\account_home.html:22 .\templates\base.html:17
+msgid "Корзина"
+msgstr "Cart"
+
+#: .\templates\accounts_extras\account_home.html:24
+msgid "Стать покупателем"
+msgstr ""
+
+#: .\templates\accounts_extras\product_confirm_delete.html:3
+#: .\templates\accounts_extras\product_confirm_delete.html:5
+msgid "Удаление товара"
+msgstr "Delete product"
+
+#: .\templates\accounts_extras\product_confirm_delete.html:9
+msgid "Вы уверены, что хотите удалить товар"
+msgstr "Are you sure you want to delete"
+
+#: .\templates\accounts_extras\product_confirm_delete.html:12
+#: .\templates\accounts_extras\product_form.html:49
+#: .\templates\accounts_extras\seller_products_list.html:26
+msgid "Удалить"
+msgstr "Delete"
+
+#: .\templates\accounts_extras\product_confirm_delete.html:14
+#: .\templates\accounts_extras\product_form.html:61
+msgid "Отмена"
+msgstr ""
+
+#: .\templates\accounts_extras\product_form.html:14
+msgid "Название"
+msgstr ""
+
+#: .\templates\accounts_extras\product_form.html:19
+msgid "Описание"
+msgstr ""
+
+#: .\templates\accounts_extras\product_form.html:24
+msgid "Категория"
+msgstr ""
+
+#: .\templates\accounts_extras\product_form.html:28
+msgid "Цена"
+msgstr ""
+
+#: .\templates\accounts_extras\product_form.html:33
+msgid "Опубликован"
+msgstr ""
+
+#: .\templates\accounts_extras\product_form.html:40
+msgid "Фотографии"
+msgstr ""
+
+#: .\templates\accounts_extras\product_form.html:54
+msgid ""
+"Вы можете добавить сразу несколько фото (до 3 за раз). Сохраните форму, "
+"чтобы добавить ещё."
+msgstr ""
+
+#: .\templates\accounts_extras\seller_products_list.html:25
+msgid "Редактировать"
+msgstr "Edit"
+
+#: .\templates\accounts_extras\seller_products_list.html:31
+#, fuzzy
+#| msgid "Удаление товара"
+msgid "У вас пока нет товаров."
+msgstr "Delete product"
+
+#: .\templates\base.html:16
+msgid "Каталог"
+msgstr "Catalog"
+
+#: .\templates\base.html:24
+msgid "Выйти"
+msgstr "Log out"
+
+#: .\templates\base.html:28 .\templates\registration\login.html:17
+msgid "Войти"
+msgstr "Log in"
+
+#: .\templates\base.html:31
+msgid "Регистрация"
+msgstr "Sign up"
+
+#: .\templates\base.html:36
+msgid "Сменить тему"
+msgstr "Toggle theme"
+
+#: .\templates\home.html:3
+msgid "Главная — Магазин"
+msgstr "Home — Shop"
+
+#: .\templates\home.html:9
+msgid "Добро пожаловать"
+msgstr "Welcome"
+
+#: .\templates\home.html:10
+msgid "Купи. Продай. Заработай."
+msgstr "Buy. Sell. Earn."
+
+#: .\templates\home.html:12
+msgid ""
+"Маркетплейс, где каждый может быть и покупателем, и продавцом. Комиссия — "
+"минимальная, оформление — в пару кликов."
+msgstr ""
+"A marketplace where anyone can be a buyer and a seller. Low fees, checkout "
+"in a few clicks."
+
+#: .\templates\home.html:15
+msgid "Перейти в каталог"
+msgstr "Go to catalog"
+
+#: .\templates\home.html:16
+msgid "Присоединиться"
+msgstr "Join"
+
+#: .\templates\home.html:22
+msgid "Популярные товары"
+msgstr "Popular products"
+
+#: .\templates\home.html:38
+msgid "Подробнее"
+msgstr "Details"
+
+#: .\templates\home.html:43
+msgid "Пока нет товаров. Зайдите позже ✨"
+msgstr ""
+
+#: .\templates\registration\login.html:3 .\templates\registration\login.html:5
+msgid "Вход"
+msgstr ""
+
+#: .\templates\registration\login.html:10
+msgid "Логин или email"
+msgstr ""
+
+#: .\templates\registration\login.html:14
+msgid "Пароль"
+msgstr ""

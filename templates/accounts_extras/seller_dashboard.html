@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Кабинет продавца" %}{% endblock %}
+{% block content %}
+<h2>{% trans "Кабинет продавца" %}</h2>
+
+<p style="margin:8px 0; display:flex; gap:8px; flex-wrap:wrap">
+  <a class="btn" href="{% url 'accounts_extras:product_create' %}">+ {% trans "Добавить товар" %}</a>
+  <a class="btn" href="{% url 'accounts_extras:seller_products_list' %}">{% trans "Мои товары" %}</a>
+  <a class="btn" href="{% url 'payments:payouts_connect' %}">{% trans "Подключить выплаты" %}</a>
+</p>
+
+{% comment %} Здесь можно вывести заказы и статистику {% endcomment %}
+{% endblock %}

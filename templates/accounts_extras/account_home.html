@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Мой кабинет" %}{% endblock %}
+{% block content %}
+<h2>{% trans "Мой кабинет" %}</h2>
+
+<div class="card">
+  <div class="card-body">
+    <p>{% trans "Здравствуйте," %} <b>{{ request.user.get_username }}</b>!</p>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
+      {% if is_seller %}
+        <a class="btn" href="{% url 'accounts_extras:seller_dashboard' %}">{% trans "Кабинет продавца" %}</a>
+        <a class="btn" href="{% url 'accounts_extras:seller_products_list' %}">{% trans "Мои товары" %}</a>
+        <a class="btn" href="{% url 'accounts_extras:product_create' %}">+ {% trans "Добавить товар" %}</a>
+      {% else %}
+        <a class="btn" href="{% url 'accounts_extras:become_role' 'seller' %}">{% trans "Стать продавцом" %}</a>
+      {% endif %}
+
+      {% if is_buyer %}
+        <a class="btn" href="{% url 'accounts_extras:buyer_dashboard' %}">{% trans "Кабинет покупателя" %}</a>
+        <a class="btn" href="/orders/cart/">{% trans "Корзина" %}</a>
+      {% else %}
+        <a class="btn" href="{% url 'accounts_extras:become_role' 'buyer' %}">{% trans "Стать покупателем" %}</a>
+      {% endif %}
+
+      <a class="btn" href="{% url 'payments:add_card' %}">{% trans "Добавить карту" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

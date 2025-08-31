@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Регистрация покупателя{% endblock %}
+{% block content %}
+<h2>Регистрация покупателя</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="card">
+    {{ form.as_p }}
+  </div>
+  <button class="btn">Создать аккаунт</button>
+</form>
+{% endblock %}

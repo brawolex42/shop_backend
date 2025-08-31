@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Оплата заказа" %}{% endblock %}
+{% block content %}
+<h2>{% trans "Оплата заказа" %} #{{ order.id }}</h2>
+<p>{% trans "Сумма к оплате" %}: <b>{{ order.total }} €</b></p>
+
+<div class="card">
+  <div class="card-body">
+    <form id="pay-form">
+      <div id="pay-message" style="margin-bottom:10px"></div>
+      <div id="pm-element" style="padding:10px; background:#0b1220; border-radius:8px"></div>
+      <button id="pay-btn" class="btn" type="submit" style="margin-top:10px">{% trans "Оплатить" %}</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+const stripe = Stripe("{{ stripe_pk }}");
+const elements = stripe.elements();
+const payment = elements.create("payment");
+payment.mount("#pm-element");
+
+document.getElementById("pay-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const {error} = await stripe.confirmPayment({
+    elements,
+    clientSecret: "{{ client_secret }}",
+    confirmParams: { return_url: window.location.origin + "/orders/success/{{ order.id }}/" }
+  });
+  if (error) {
+    document.getElementById("pay-message").textContent = error.message;
+  }
+});
+</script>
+{% endblock %}

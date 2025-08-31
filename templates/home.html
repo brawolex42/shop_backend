@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% trans "Главная — Магазин" %}{% endblock %}
+{% block content %}
+
+<section class="hero hero--fixed"
+         style="--hero-img: url('{% static 'img/pexels-pixabay-54581.jpg' %}'); --hero-h: 360px; --hero-pos: center 40%;">
+  <div class="hero-inner">
+    <p class="kicker">{% trans "Добро пожаловать" %}</p>
+    <h1 class="hero-title">{% trans "Купи. Продай. Заработай." %}</h1>
+    <p class="hero-sub">
+      {% trans "Маркетплейс, где каждый может быть и покупателем, и продавцом. Комиссия — минимальная, оформление — в пару кликов." %}
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="/catalog/">{% trans "Перейти в каталог" %}</a>
+      <a class="btn" href="/accounts-extras/register/">{% trans "Присоединиться" %}</a>
+    </div>
+  </div>
+</section>
+
+<section class="products">
+  <h2 class="section-title">{% trans "Популярные товары" %}</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    {% for p in products %}
+      <article class="card">
+        {% with img=p.images.all.0 %}
+          {% if img %}
+            <img class="product-img" src="{{ img.image.url }}" alt="{{ p.title }}">
+          {% else %}
+            <img class="product-img" src="{% static 'img/pexels-pixabay-54581.jpg' %}" alt="">
+          {% endif %}
+        {% endwith %}
+        <div class="card-body">
+          <h3 style="margin:0 0 6px 0">{{ p.title }}</h3>
+          <div class="price">{{ p.price }} €</div>
+          {% if p.category %}<div class="badge" style="margin-top:8px">{{ p.category.name }}</div>{% endif %}
+          <div style="margin-top:12px">
+            <a class="btn" href="{% url 'catalog:product_detail' p.pk %}">{% trans "Подробнее" %}</a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="card"><div class="card-body">{% trans "Пока нет товаров. Зайдите позже ✨" %}</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

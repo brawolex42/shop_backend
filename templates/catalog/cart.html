@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h2>Корзина</h2>
+{% if items %}
+  <table style="width:100%;border-collapse:collapse;margin:10px 0">
+    <tr><th align="left">Товар</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr>
+    {% for it in items %}
+      <tr style="border-top:1px solid #334155">
+        <td>{{ it.product.title }}</td>
+        <td align="center">{{ it.qty }}</td>
+        <td align="right">{{ it.product.price }} €</td>
+        <td align="right">{{ it.product.price|floatformat:2|add:""|floatformat }}{% widthratio it.product.price 1 it.qty %}</td>
+        <td align="right"><a class="btn secondary" href="{% url 'orders:remove_from_cart' it.id %}">Удалить</a></td>
+      </tr>
+    {% endfor %}
+  </table>
+  <p style="font-size:18px">Итого: <b>{{ total }} €</b></p>
+  <p><a class="btn" href="{% url 'orders:checkout' %}">Оформить заказ</a></p>
+{% else %}
+  <div class="card">Корзина пуста.</div>
+{% endif %}
+{% endblock %}

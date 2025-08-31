@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+
+<form method="post" enctype="multipart/form-data" style="margin-top:10px">
+  {% csrf_token %}
+
+  <div class="card">
+    <div class="card-body">
+      {{ form.non_field_errors }}
+      <p>
+        <label for="{{ form.title.id_for_label }}">{% trans "Название" %}</label><br>
+        {{ form.title.errors }}{{ form.title }}
+      </p>
+      {% if form.description %}
+      <p>
+        <label for="{{ form.description.id_for_label }}">{% trans "Описание" %}</label><br>
+        {{ form.description.errors }}{{ form.description }}
+      </p>
+      {% endif %}
+      <p>
+        <label for="{{ form.category.id_for_label }}">{% trans "Категория" %}</label><br>
+        {{ form.category.errors }}{{ form.category }}
+      </p>
+      <p>
+        <label for="{{ form.price.id_for_label }}">{% trans "Цена" %}</label><br>
+        {{ form.price.errors }}{{ form.price }}
+      </p>
+      {% if form.is_active %}
+      <p>
+        <label for="{{ form.is_active.id_for_label }}">{% trans "Опубликован" %}</label>
+        {{ form.is_active.errors }}{{ form.is_active }}
+      </p>
+      {% endif %}
+    </div>
+  </div>
+
+  <h3 style="margin-top:16px">{% trans "Фотографии" %}</h3>
+  <div class="card">
+    <div class="card-body">
+      {{ formset.management_form }}
+      {% for f in formset %}
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          {{ f.id }} {{ f.image.errors }} {{ f.image }}
+          {% if f.instance.pk %}
+            <img src="{{ f.instance.image.url }}" alt="" style="height:50px;border-radius:6px;border:1px solid #334155">
+            <label style="margin-left:8px">{% trans "Удалить" %} {{ f.DELETE }}</label>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <p style="font-size:12px;opacity:.8">
+        {% trans "Вы можете добавить сразу несколько фото (до 3 за раз). Сохраните форму, чтобы добавить ещё." %}
+      </p>
+    </div>
+  </div>
+
+  <p style="margin-top:12px">
+    <button class="btn" type="submit">{{ submit_label }}</button>
+    <a class="btn" href="{% url 'accounts_extras:seller_products_list' %}">{% trans "Отмена" %}</a>
+  </p>
+</form>
+{% endblock %}

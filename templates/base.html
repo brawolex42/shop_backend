@@ -1,0 +1,76 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE|default:'de' }}">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Shop{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a href="/" class="logo">Market<span>Place</span></a>
+    <nav class="menu">
+      <a href="/catalog/">{% trans "Каталог" %}</a>
+      <a href="/orders/cart/">{% trans "Корзина" %}</a>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'accounts_extras:account_home' %}" class="btn" style="margin-left:12px">
+          {% trans "Мой кабинет" %}
+        </a>
+        <!-- logout: ТОЛЬКО POST -->
+        <form action="{% url 'logout' %}" method="post" style="display:inline-block; margin-left:8px">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <button type="submit" class="btn">{% trans "Выйти" %}</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}?next={{ request.path }}" class="btn" style="margin-left:12px">
+          {% trans "Войти" %}
+        </a>
+        <a href="{% url 'accounts_extras:register_choice' %}" class="btn" style="margin-left:8px">
+          {% trans "Регистрация" %}
+        </a>
+      {% endif %}
+
+      <!-- тема -->
+      <button id="theme-toggle" class="btn" type="button" title="{% trans 'Сменить тему' %}" style="margin-left:12px">🌓</button>
+
+      <!-- язык: строго POST -->
+      <form action="{% url 'set_language' %}" method="post" style="display:inline-block;margin-left:8px">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <select name="language" class="btn" onchange="this.form.submit()">
+          <option value="de" {% if request.LANGUAGE_CODE|lower == 'de' %}selected{% endif %}>DE</option>
+          <option value="en" {% if request.LANGUAGE_CODE|lower == 'en' %}selected{% endif %}>EN</option>
+        </select>
+      </form>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  {% if messages %}{% for m in messages %}<div class="alert">{{ m }}</div>{% endfor %}{% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container">© Marketplace demo</div>
+</footer>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') root.classList.add('light');
+  const btn = document.getElementById('theme-toggle');
+  btn && btn.addEventListener('click', () => {
+    root.classList.toggle('light');
+    localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Каталог{% endblock %}
+{% block content %}
+<h2 class="section-title">Каталог</h2>
+
+<form method="get" style="margin:12px 0;display:flex;gap:10px;flex-wrap:wrap">
+  <input type="text" name="q" value="{{ current_query }}" placeholder="Поиск по названию" class="input">
+  <select name="cat" class="input">
+    <option value="">Все категории</option>
+    {% for c in categories %}
+      <option value="{{ c.slug }}" {% if current_cat == c.slug %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn">Искать</button>
+</form>
+
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+  {% for p in products %}
+    <article class="card">
+      {% with img=p.images.all.0 %}
+        {% if img %}
+          <img class="product-img" src="{{ img.image.url }}" alt="{{ p.title }}">
+        {% else %}
+          <img class="product-img" src="/static/img/hero.jpg" alt="">
+        {% endif %}
+      {% endwith %}
+      <div class="card-body">
+        <h3 style="margin:0 0 6px 0">{{ p.title }}</h3>
+        <div class="price">{{ p.price }} €</div>
+        {% if p.category %}<div class="badge" style="margin-top:8px">{{ p.category.name }}</div>{% endif %}
+        <div style="margin-top:12px">
+          <a class="btn" href="{% url 'catalog:product_detail' p.pk %}">Подробнее</a>
+          <a class="btn secondary" href="{% url 'orders:add_to_cart' p.id %}">В корзину</a>
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <div class="card"><div class="card-body">Ничего не найдено.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

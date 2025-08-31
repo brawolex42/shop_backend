@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Заказ оформлен{% endblock %}
+{% block content %}
+<h2>Спасибо за заказ!</h2>
+<p>Номер заказа: <b>#{{ order.id }}</b></p>
+<p>Итого: <b>{{ order.total }} €</b><br>
+Комиссия админа: <b>{{ order.admin_commission }} €</b><br>
+Продавцу: <b>{{ order.seller_earnings }} €</b></p>
+<p><a class="btn" href="{% url 'catalog:product_list' %}">Вернуться в каталог</a></p>
+{% endblock %}

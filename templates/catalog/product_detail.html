@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }}{% endblock %}
+{% block content %}
+<h2>{{ product.title }}</h2>
+<p style="font-size:20px">{{ product.price }} €</p>
+<p>{{ product.description }}</p>
+
+<div class="grid" style="margin:12px 0">
+  {% for img in images %}
+    <img src="{{ img.image.url }}" alt="" style="width:100%;border-radius:12px">
+  {% empty %}
+    <div class="card">Без изображений</div>
+  {% endfor %}
+</div>
+
+<p>
+  <a class="btn" href="{% url 'orders:add_to_cart' product.id %}">Добавить в корзину</a>
+  <a class="btn secondary" href="{% url 'catalog:product_list' %}">Назад</a>
+</p>
+{% endblock %}

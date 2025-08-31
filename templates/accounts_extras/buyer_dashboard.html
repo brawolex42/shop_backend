@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Кабинет покупателя{% endblock %}
+{% block content %}
+<h2>Кабинет покупателя</h2>
+<p><a class="btn" href="/catalog/">Перейти в каталог</a>
+   <a class="btn secondary" href="/orders/cart/">Открыть корзину</a></p>
+
+<h3 class="section-title">Мои заказы</h3>
+<table class="table">
+  <tr><th>#</th><th>Сумма</th><th>Статус</th><th>Дата</th></tr>
+  {% for o in orders %}
+    <tr>
+      <td><a href="/orders/success/{{ o.id }}/">#{{ o.id }}</a></td>
+      <td>{{ o.total }} €</td>
+      <td>{{ o.status }}</td>
+      <td>{{ o.created_at }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">Заказов пока нет.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

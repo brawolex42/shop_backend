@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<h2>Выберите тип регистрации</h2>
+<p>
+  <a class="btn" href="{% url 'accounts_extras:register_seller' %}">Зарегистрироваться как Продавец</a>
+  <a class="btn secondary" href="{% url 'accounts_extras:register_buyer' %}">Зарегистрироваться как Покупатель</a>
+</p>
+{% endblock %}

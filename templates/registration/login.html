@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Вход" %}{% endblock %}
+{% block content %}
+<h2>{% trans "Вход" %}</h2>
+<form method="post" action="{% url 'login' %}">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <p>
+    <label for="id_username">{% trans "Логин или email" %}</label><br>
+    {{ form.username }}
+  </p>
+  <p>
+    <label for="id_password">{% trans "Пароль" %}</label><br>
+    {{ form.password }}
+  </p>
+  <button class="btn" type="submit">{% trans "Войти" %}</button>
+  <input type="hidden" name="next" value="{{ next }}">
+</form>
+{% endblock %}

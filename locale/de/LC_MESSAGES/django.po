@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+#: templates/base.html
+msgid "Каталог"
+msgstr "Katalog"
+
+#: templates/base.html
+msgid "Корзина"
+msgstr "Warenkorb"
+
+#: templates/base.html
+msgid "Мой кабинет"
+msgstr "Mein Konto"
+
+#: templates/base.html
+msgid "Выйти"
+msgstr "Abmelden"
+
+#: templates/base.html
+msgid "Войти"
+msgstr "Anmelden"
+
+#: templates/base.html
+msgid "Регистрация"
+msgstr "Registrieren"
+
+#: templates/base.html
+msgid "Сменить тему"
+msgstr "Theme wechseln"
+
+#: templates/home.html
+msgid "Главная — Магазин"
+msgstr "Startseite — Shop"
+
+#: templates/home.html
+msgid "Добро пожаловать"
+msgstr "Willkommen"
+
+#: templates/home.html
+msgid "Купи. Продай. Заработай."
+msgstr "Kaufen. Verkaufen. Verdienen."
+
+#: templates/home.html
+msgid "Маркетплейс, где каждый может быть и покупателем, и продавцом. Комиссия — минимальная, оформление — в пару кликов."
+msgstr "Ein Marktplatz, auf dem jeder Käufer und Verkäufer sein kann. Minimale Gebühr, Bestellung in wenigen Klicks."
+
+#: templates/home.html
+msgid "Перейти в каталог"
+msgstr "Zum Katalog"
+
+#: templates/home.html
+msgid "Присоединиться"
+msgstr "Beitreten"
+
+#: templates/home.html
+msgid "Популярные товары"
+msgstr "Beliebte Produkte"
+
+#: templates/home.html
+msgid "Подробнее"
+msgstr "Mehr erfahren"
+
+#: templates/accounts_extras/account_home.html
+msgid "Мой кабинет"
+msgstr "Mein Konto"
+
+#: templates/accounts_extras/account_home.html
+msgid "Здравствуйте,"
+msgstr "Guten Tag,"
+
+#: templates/accounts_extras/seller_dashboard.html
+msgid "Кабинет продавца"
+msgstr "Verkäuferbereich"
+
+#: templates/accounts_extras/seller_products_list.html
+msgid "Мои товары"
+msgstr "Meine Produkte"
+
+#: templates/accounts_extras/seller_products_list.html
+msgid "Добавить товар"
+msgstr "Produkt hinzufügen"
+
+#: templates/accounts_extras/seller_products_list.html
+msgid "Редактировать"
+msgstr "Bearbeiten"
+
+#: templates/accounts_extras/seller_products_list.html
+msgid "Удалить"
+msgstr "Löschen"
+
+#: templates/accounts_extras/product_form.html
+msgid "Название"
+msgstr "Titel"
+
+#: templates/accounts_extras/product_form.html
+msgid "Описание"
+msgstr "Beschreibung"
+
+#: templates/accounts_extras/product_form.html
+msgid "Категория"
+msgstr "Kategorie"
+
+#: templates/accounts_extras/product_form.html
+msgid "Цена"
+msgstr "Preis"
+
+#: templates/accounts_extras/product_form.html
+msgid "Опубликован"
+msgstr "Veröffentlicht"
+
+#: templates/accounts_extras/product_form.html
+msgid "Фотографии"
+msgstr "Fotos"
+
+#: templates/accounts_extras/product_form.html
+msgid "Вы можете добавить сразу несколько фото (до 3 за раз). Сохраните форму, чтобы добавить ещё."
+msgstr "Sie können mehrere Fotos auf einmal hinzufügen (bis zu 3). Speichern, um weitere hinzuzufügen."
+
+#: templates/accounts_extras/product_form.html
+msgid "Отмена"
+msgstr "Abbrechen"
+
+#: templates/accounts_extras/product_confirm_delete.html
+msgid "Удаление товара"
+msgstr "Produkt löschen"
+
+#: templates/accounts_extras/product_confirm_delete.html
+msgid "Вы уверены, что хотите удалить товар"
+msgstr "Sind Sie sicher, dass Sie das Produkt löschen möchten"
+
+#: templates/payments/add_card.html
+msgid "Добавить карту"
+msgstr "Karte hinzufügen"
+
+#: templates/payments/add_card.html
+msgid "Ваша карта надёжно сохраняется у платёжного провайдера (Stripe). На нашем сервере данные карты не хранятся."
+msgstr "Ihre Karte wird sicher beim Zahlungsanbieter (Stripe) gespeichert. Auf unserem Server werden Kartendaten nicht gespeichert."
+
+#: templates/payments/add_card.html
+msgid "Сохранить карту"
+msgstr "Karte speichern"
+
+#: templates/payments/checkout.html
+msgid "Оплата заказа"
+msgstr "Bestellung bezahlen"
+
+#: templates/payments/checkout.html
+msgid "Сумма к оплате"
+msgstr "Zu zahlender Betrag"
+
+#: templates/payments/checkout.html
+msgid "Оплатить"
+msgstr "Bezahlen"
